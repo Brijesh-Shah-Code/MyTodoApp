@@ -24,14 +24,28 @@ class ApiError extends Error {
     }
 }
 
+function extractMessage(result: any): string {
+    if (!result) return "Something went wrong";
+
+    if (typeof result.message === "string") return result.message;
+
+    if (typeof result.detail === "string") return result.detail;
+
+    // FastAPI validation errors: detail is an array of issue objects.
+    if (Array.isArray(result.detail) && result.detail.length > 0) {
+        const first = result.detail[0];
+        if (typeof first === "string") return first;
+        if (first && typeof first.msg === "string") return first.msg;
+    }
+
+    return "Something went wrong";
+}
+
 async function readResponse<T>(response: Response): Promise<T> {
     const result = await response.json().catch(() => null);
 
     if (!response.ok) {
-        throw new ApiError(
-            result?.message || result?.detail || "Something went wrong",
-            response.status
-        );
+        throw new ApiError(extractMessage(result), response.status);
     }
 
     return result as T;
