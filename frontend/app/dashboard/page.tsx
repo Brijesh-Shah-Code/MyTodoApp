@@ -508,15 +508,15 @@ export default function DashboardPage() {
                                                 <p
                                                     className={
                                                         todo.is_completed
-                                                            ? "break-words text-sm font-medium text-muted-foreground line-through"
-                                                            : "break-words text-sm font-semibold"
+                                                            ? "wrap-break-word text-sm font-medium text-muted-foreground line-through"
+                                                            : "wrap-break-word text-sm font-semibold"
                                                     }
                                                 >
                                                     {todo.title}
                                                 </p>
 
                                                 {todo.description && (
-                                                    <p className="mt-1 break-words text-sm text-muted-foreground">
+                                                    <p className="mt-1 wrap-break-word text-sm text-muted-foreground">
                                                         {todo.description}
                                                     </p>
                                                 )}
@@ -540,6 +540,7 @@ export default function DashboardPage() {
                                                     onClick={() =>
                                                         openEditDialog(todo)
                                                     }
+                                                    className="cursor-pointer"
                                                 >
                                                     <Pencil className="size-4" />
                                                 </Button>
@@ -552,6 +553,7 @@ export default function DashboardPage() {
                                                         handleDeleteClick(todo)
                                                     }
                                                     aria-label="Delete task"
+                                                    className="cursor-pointer"
                                                 >
                                                     <Trash2 className="size-4 text-destructive" />
                                                 </Button>
